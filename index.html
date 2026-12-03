@@ -151,7 +151,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 const FORM="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=fmixyQTDhEaVc9y5ctH4HliV4PBepSpBkdkYvfxxniRUREFQV1NBODA1OVFOTFVIUkJBWE40NERWMi4u";
 const P_NAME="r6e4210bec464405f94b89682090f4704", P_MAIL="rabd9cc44d673482295a8ada562f9deea", P_DEPT="r96a13f12272842c1b9797de78f96eb70", P_LEVEL="r179d29f8b7954a73ba761e2212f5979d", P_TOPICS="rbdb5bd9288aa4a5ab58938f01869f1d2";
 const MEET="https://teams.microsoft.com/meet/3311438245796773?p=ETMQI1sYWmvYbHLGXa";
-const START=new Date("2026-12-09T12:00:00+03:00"), END=new Date("2026-12-09T13:30:00+03:00");
+const START=new Date("2026-12-09T10:30:00+03:00"), END=new Date("2026-12-09T12:00:00+03:00");
 const LEVELS=["لم يسبق لي استخدامها","أستخدمها أحياناً","أستخدمها بشكل يومي"];
 const TOPICS=["مشاركة فكرتك وإيصالها لصنّاع القرار","الالتحاق بدورات جامعية تنتهي بشهادة","الاستعانة بمساعد يقرأ ملفاتك ويجيب عن أسئلتك","بناء مساعد ذكي لمهمتك","العمل في مساحات مشتركة مع فريقك"];
 const st={step:0,name:"",mail:"",dept:"",level:"",topics:[]};
@@ -162,7 +162,7 @@ function formUrl(){
   return FORM+"&"+P_NAME+"="+encodeURIComponent(st.name)+"&"+P_MAIL+"="+encodeURIComponent(st.mail)+"&"+P_DEPT+"="+encodeURIComponent(st.dept)+"&"+P_LEVEL+"="+encodeURIComponent(JSON.stringify(st.level))+"&"+P_TOPICS+"="+encodeURIComponent(JSON.stringify(JSON.stringify(st.topics)));
 }
 function calUrl(){
-  const q=new URLSearchParams({subject:"ورشة منصة نواة للذكاء الاصطناعي",startdt:"2026-12-09T12:00:00+03:00",enddt:"2026-12-09T13:30:00+03:00",body:"ورشة عمل تعريفية بمنصة نواة — تقدمها الإدارة العامة للذكاء الاصطناعي والتقنيات المبتكرة.\nرابط الحضور عبر Microsoft Teams: "+MEET,location:MEET});
+  const q=new URLSearchParams({subject:"ورشة منصة نواة للذكاء الاصطناعي",startdt:"2026-12-09T10:30:00+03:00",enddt:"2026-12-09T12:00:00+03:00",body:"ورشة عمل تعريفية بمنصة نواة — تقدمها الإدارة العامة للذكاء الاصطناعي والتقنيات المبتكرة.\nرابط الحضور عبر Microsoft Teams: "+MEET,location:MEET});
   return "https://outlook.office.com/calendar/0/deeplink/compose?"+q.toString();
 }
 function orbit(n){
@@ -190,7 +190,7 @@ function render(){
   }else if(s===3){
     h='<div class="step"><p class="q">ما المجالات التي تهمك في الورشة؟</p><p class="hint">يمكنك اختيار أكثر من مجال.</p>'+choices(TOPICS,"topics")+nav(st.topics.length>0,"مراجعة البيانات")+'</div>';
   }else if(s===4){
-    h='<div class="step"><div class="ticket"><h3>بطاقة الانطلاق</h3><dl><dt>الاسم</dt><dd>'+esc(st.name)+'</dd><dt>البريد</dt><dd dir="ltr" style="text-align:right">'+esc(st.mail)+'</dd><dt>الإدارة</dt><dd>'+esc(st.dept)+'</dd><dt>المستوى</dt><dd>'+esc(st.level)+'</dd><dt>المجالات</dt><dd>'+st.topics.map(esc).join('<br>')+'</dd><dt>الموعد</dt><dd>الأربعاء 9 ديسمبر · 12:00 ظهراً</dd></dl></div><p class="hint">عند الضغط على «إتمام التسجيل» سيُفتح النموذج الرسمي معبّأً بإجاباتك؛ راجعها ثم اضغط «إرسال» لاعتماد تسجيلك.</p><div class="nav"><button type="button" class="btn ghost" id="back">تعديل</button><a class="btn pri" id="go" href="'+esc(formUrl())+'" target="_blank" rel="noopener">إتمام التسجيل</a></div></div>';
+    h='<div class="step"><div class="ticket"><h3>بطاقة الانطلاق</h3><dl><dt>الاسم</dt><dd>'+esc(st.name)+'</dd><dt>البريد</dt><dd dir="ltr" style="text-align:right">'+esc(st.mail)+'</dd><dt>الإدارة</dt><dd>'+esc(st.dept)+'</dd><dt>المستوى</dt><dd>'+esc(st.level)+'</dd><dt>المجالات</dt><dd>'+st.topics.map(esc).join('<br>')+'</dd><dt>الموعد</dt><dd>الأربعاء 9 ديسمبر · 10:30 صباحاً</dd></dl></div><p class="hint">عند الضغط على «إتمام التسجيل» سيُفتح النموذج الرسمي معبّأً بإجاباتك؛ راجعها ثم اضغط «إرسال» لاعتماد تسجيلك.</p><div class="nav"><button type="button" class="btn ghost" id="back">تعديل</button><a class="btn pri" id="go" href="'+esc(formUrl())+'" target="_blank" rel="noopener">إتمام التسجيل</a></div></div>';
   }else{
     h='<div class="step done"><p class="q">نلقاك في الورشة</p><p class="hint">تأكّد من الضغط على «إرسال» في النموذج الرسمي لاعتماد تسجيلك، واحتفظ برابط الحضور أدناه.</p><div class="meet"><span>رابط حضور الورشة عبر Teams</span><a class="btn pri" href="'+esc(MEET)+'" target="_blank" rel="noopener">الانضمام إلى الاجتماع</a><button type="button" class="btn ghost" id="copy">نسخ الرابط</button></div><div class="links"><a class="btn ghost" href="'+esc(calUrl())+'" target="_blank" rel="noopener">أضف الموعد إلى تقويم Outlook</a><a class="btn ghost" href="'+esc(formUrl())+'" target="_blank" rel="noopener">فتح النموذج مجدداً</a></div></div>';
   }
